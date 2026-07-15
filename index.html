@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El plegat impossible · Potències amb el cicle 5E</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=Newsreader:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+  :root{
+    --paper:#faf6ef;
+    --ink:#1c2321;
+    --ink-soft:#4a534f;
+    --fold:#2b6d5f;
+    --fold-deep:#184940;
+    --spark:#e0632f;
+    --gold:#c99a2e;
+    --line:#d9d0c2;
+    --panel:#fffdf9;
+    --shadow:rgba(24,73,64,.14);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:'Newsreader',Georgia,serif;font-size:18px;line-height:1.62;
+  }
+  .wrap{max-width:820px;margin:0 auto;padding:0 24px}
+  sup{font-size:.68em;line-height:0}
+
+  /* ---------- HERO ---------- */
+  header.hero{
+    padding:64px 0 40px;border-bottom:2px solid var(--ink);
+    background:radial-gradient(120% 90% at 100% 0%, rgba(43,109,95,.10), transparent 55%);
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--fold);margin:0 0 18px
+  }
+  h1{
+    font-family:'Fraunces',serif;font-weight:900;font-size:clamp(38px,7vw,68px);
+    line-height:1.02;margin:0 0 18px;letter-spacing:-.02em
+  }
+  h1 em{font-style:italic;color:var(--fold-deep)}
+  .standfirst{font-size:clamp(19px,2.4vw,23px);color:var(--ink-soft);max-width:620px;margin:0}
+  .meta{
+    margin-top:28px;font-family:'IBM Plex Mono',monospace;font-size:12.5px;
+    color:var(--ink-soft);display:flex;flex-wrap:wrap;gap:8px 22px
+  }
+  .meta b{color:var(--ink);font-weight:500}
+
+  /* ---------- 5E RAIL ---------- */
+  .phase{padding:52px 0;border-bottom:1px solid var(--line)}
+  .phase-tag{display:inline-flex;align-items:baseline;gap:12px;margin-bottom:8px}
+  .phase-num{
+    font-family:'Fraunces',serif;font-weight:900;font-size:15px;
+    color:#fff;background:var(--fold);width:30px;height:30px;border-radius:50%;
+    display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+    font-variant-numeric:tabular-nums
+  }
+  .phase-name{
+    font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--fold)
+  }
+  .phase h2{
+    font-family:'Fraunces',serif;font-weight:600;font-size:clamp(26px,4vw,36px);
+    margin:.1em 0 .5em;letter-spacing:-.01em
+  }
+  .phase p{margin:0 0 1em}
+  .lead{font-size:20px}
+  .step-list{counter-reset:step;list-style:none;padding:0;margin:1em 0;display:none}
+  body.mode-visual .step-list{display:block}
+  .step-list li{
+    counter-increment:step;position:relative;padding:8px 0 8px 40px;border-top:1px solid var(--line)
+  }
+  .step-list li:first-child{border-top:none}
+  .step-list li::before{
+    content:counter(step);position:absolute;left:0;top:8px;
+    font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:500;
+    background:var(--fold);color:#fff;width:24px;height:24px;border-radius:6px;
+    display:flex;align-items:center;justify-content:center
+  }
+
+  /* ---------- PANELS ---------- */
+  .panel{
+    background:var(--panel);border:1px solid var(--line);border-radius:14px;
+    padding:26px 28px;margin:24px 0;box-shadow:0 10px 30px -18px var(--shadow)
+  }
+  .panel h3{
+    font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.15em;
+    text-transform:uppercase;color:var(--ink-soft);margin:0 0 14px
+  }
+
+  .fold-stage{display:flex;flex-direction:column;gap:16px}
+  .fold-controls{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  input[type=range]{flex:1;min-width:180px;accent-color:var(--fold)}
+  .fold-readout{
+    font-family:'IBM Plex Mono',monospace;font-size:14px;color:var(--ink);
+    background:#f0ece2;border-radius:8px;padding:6px 12px;white-space:nowrap
+  }
+  .fold-bar-track{height:26px;background:#efe9dd;border-radius:6px;overflow:hidden;position:relative}
+  .fold-bar{height:100%;background:linear-gradient(90deg,var(--fold),var(--gold));width:2%;transition:width .35s cubic-bezier(.2,.7,.2,1)}
+  .fold-figures{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:4px}
+  .fig{background:#f6f2e9;border-radius:10px;padding:12px 14px;border:1px solid var(--line)}
+  .fig .k{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+  .fig .v{font-family:'Fraunces',serif;font-weight:900;font-size:22px;color:var(--fold-deep);line-height:1.1;margin-top:4px}
+  @media(max-width:560px){.fold-figures{grid-template-columns:1fr}}
+
+  .rule{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;padding:14px 0;border-top:1px dashed var(--line)}
+  .rule:first-of-type{border-top:none}
+  .rule .expr{font-family:'IBM Plex Mono',monospace;font-size:16px;color:var(--fold-deep);font-weight:500;white-space:nowrap}
+  .rule .why{font-size:16px;color:var(--ink-soft)}
+
+  .drill-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .streak{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--spark)}
+  .q{font-family:'Fraunces',serif;font-weight:600;font-size:26px;margin:14px 0 16px}
+  .q code{font-family:'IBM Plex Mono',monospace;font-weight:500;background:#f0ece2;padding:2px 8px;border-radius:6px}
+  .drill-in{display:flex;gap:10px;flex-wrap:wrap}
+  input[type=text]{font-family:'IBM Plex Mono',monospace;font-size:17px;padding:11px 14px;border:1.5px solid var(--line);border-radius:9px;background:#fff;width:150px;color:var(--ink)}
+  input[type=text]:focus{outline:2px solid var(--fold);border-color:var(--fold)}
+  button{font-family:'IBM Plex Mono',monospace;font-size:14px;letter-spacing:.04em;border:none;border-radius:9px;padding:11px 20px;cursor:pointer;background:var(--ink);color:var(--paper);transition:transform .1s, background .2s}
+  button:hover{background:var(--fold-deep)}
+  button:active{transform:translateY(1px)}
+  button.ghost{background:transparent;color:var(--fold-deep);border:1.5px solid var(--line)}
+  button.ghost:hover{background:#f0ece2}
+  .feedback{margin-top:14px;font-size:16px;min-height:1.4em}
+  .feedback.ok{color:var(--fold-deep)}
+  .feedback.no{color:var(--spark)}
+  .feedback .hint{display:block;color:var(--ink-soft);font-size:15px;margin-top:6px}
+
+  textarea{width:100%;font-family:'Newsreader',serif;font-size:17px;padding:14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;resize:vertical;min-height:90px;color:var(--ink)}
+  textarea:focus{outline:2px solid var(--fold);border-color:var(--fold)}
+
+  /* ---------- toolbar ---------- */
+  .toolbar{position:sticky;top:0;z-index:20;background:rgba(250,246,239,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 24px}
+  .toolbar .tb-label{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin-right:4px}
+  .chip{font-family:'IBM Plex Mono',monospace;font-size:12px;padding:7px 13px;border-radius:20px;border:1.5px solid var(--line);background:#fff;cursor:pointer;color:var(--ink-soft);transition:.15s}
+  .chip[aria-pressed="true"]{background:var(--fold);color:#fff;border-color:var(--fold)}
+  .chip.doc{margin-left:auto;border-style:dashed;color:var(--fold-deep)}
+
+  /* extension blocks (Adaptació ampliada) */
+  .extension{display:none;border-left:3px solid var(--gold);background:#faf3df;padding:14px 18px;margin:18px 0;border-radius:0 10px 10px 0}
+  body.mode-ampliada .extension{display:block}
+  .extension .tag{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8f6c10;display:block;margin-bottom:6px;font-weight:500}
+
+  /* dynamic mode: focus */
+  body.mode-dinamica .standfirst,
+  body.mode-dinamica .rule .why{opacity:.5;transition:opacity .3s}
+  body.mode-dinamica .rule:hover .why,
+  body.mode-dinamica .standfirst:hover{opacity:1}
+  .micro{display:none;font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--spark);margin:6px 0 0}
+  body.mode-dinamica .micro{display:block}
+
+  /* visual mode: stronger contrast + structure */
+  body.mode-visual{--ink:#141a18;--line:#c7bcab}
+  body.mode-visual .panel{border-width:1.5px}
+  body.mode-visual .lead{font-weight:500}
+
+  /* ---------- thesis ---------- */
+  .thesis{padding:52px 0 72px}
+  .thesis blockquote{
+    font-family:'Newsreader',serif;font-style:italic;font-weight:400;
+    font-size:18px;line-height:1.62;margin:0;color:var(--fold-deep);
+    border-left:3px solid var(--fold);padding-left:20px
+  }
+  .thesis .credit{margin-top:14px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--ink-soft);letter-spacing:.03em;line-height:1.5}
+  footer.doc{padding:26px 0 60px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-soft);border-top:1px solid var(--line);line-height:1.9}
+  footer.doc a{color:var(--fold-deep);text-decoration:none;border-bottom:1px solid var(--line)}
+  footer.doc a:hover{border-bottom-color:var(--fold)}
+  footer.doc .lic{display:block;margin-top:6px}
+  footer.doc .lic img{max-width:1em;max-height:1em;margin-left:.2em;vertical-align:-.05em}
+
+  .kbd-skip{position:absolute;left:-9999px}
+  .kbd-skip:focus{left:12px;top:12px;position:fixed;background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;z-index:50}
+
+  /* ---------- modal ---------- */
+  .modal-back{position:fixed;inset:0;background:rgba(20,26,24,.55);display:none;align-items:flex-start;justify-content:center;z-index:60;padding:40px 16px;overflow-y:auto}
+  .modal-back.open{display:flex}
+  .modal{background:var(--paper);max-width:720px;width:100%;border-radius:16px;padding:34px 38px;box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
+  .modal h2{font-family:'Fraunces',serif;font-weight:900;font-size:28px;margin:0 0 4px}
+  .modal .sub{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--fold);margin:0 0 22px}
+  .modal h3{font-family:'Fraunces',serif;font-weight:600;font-size:19px;margin:24px 0 6px;color:var(--fold-deep)}
+  .modal p{font-size:16px;line-height:1.55;margin:0 0 10px}
+  .modal ul{font-size:16px;line-height:1.5;padding-left:20px;margin:0 0 10px}
+  .modal li{margin-bottom:6px}
+  .modal .close{position:sticky;top:0;float:right;background:var(--ink);color:var(--paper);border-radius:8px;padding:8px 14px;font-family:'IBM Plex Mono',monospace;font-size:13px}
+</style>
+</head>
+<body>
+<a href="#engage" class="kbd-skip">Salta al contingut</a>
+
+<nav class="toolbar" aria-label="Mode de treball">
+  <span class="tb-label">Mode:</span>
+  <button class="chip" id="c-visual"   aria-pressed="false">Adaptació visual</button>
+  <button class="chip" id="c-dinamica" aria-pressed="false">Adaptació dinàmica</button>
+  <button class="chip" id="c-ampliada" aria-pressed="false">Adaptació ampliada</button>
+  <button class="chip doc" id="c-doc">Notes pel docent</button>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Matemàtiques · 2n ESO / 3r ESO · Cicle 5E</p>
+    <h1>El plegat <em>impossible</em></h1>
+    <p class="standfirst">Un full de paper no es deixa plegar més de set o vuit vegades. La gràcia no és per què costa tant: és fins on arribaria el gruix si poguéssim seguir plegant. Aquí dins hi ha les potències.</p>
+    <div class="meta">
+      <span><b>Contingut:</b> potències i les seves propietats</span>
+      <span><b>Fil:</b> Engage · Explore · Explain · Elaborate · Evaluate</span>
+      <span><b>Durada:</b> 2 sessions</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 1. ENGAGE -->
+  <section class="phase" id="engage">
+    <div class="phase-tag"><span class="phase-num">1</span><span class="phase-name">Engage</span></div>
+    <h2>Una pregunta que pica</h2>
+    <p class="lead">Agafa un full i plega'l per la meitat: dos gruixos. Un altre cop: quatre. El repte és arribar a deu plecs. No te'n sortiràs, i no ets tu: no se'n surt ningú. <strong>Però imagina que sí.</strong></p>
+    <p>Diguem que el full fa 0,1 mm de gruix i que cada plec el duplica. Abans de calcular res, mulla't: després de 42 plecs, on arribaria la torre de paper? A la teulada? A dalt de tot d'una muntanya? A la Lluna? Apunta la teva aposta al quadern. Al final la comprovarem.</p>
+
+    <ol class="step-list">
+      <li>Plega el full tantes vegades com puguis i compta els plecs.</li>
+      <li>Escriu la teva predicció per a 42 plecs (un lloc concret).</li>
+      <li>No la esborris: la necessitaràs a l'última part.</li>
+    </ol>
+
+    <p class="micro">Repte llampec: en 30 segons, aposta un lloc i escriu-lo.</p>
+
+    <div class="extension">
+      <span class="tag">Adaptació ampliada</span>
+      Plegar deu vegades és trivial sobre el paper i impossible amb les mans. Explica a què es deu aquest xoc entre el model matemàtic i el full real. Pista: no mires el nombre de plecs, mira què li passa a la superfície.
+    </div>
+  </section>
+
+  <!-- 2. EXPLORE -->
+  <section class="phase" id="explore">
+    <div class="phase-tag"><span class="phase-num">2</span><span class="phase-name">Explore</span></div>
+    <h2>Deixa que el número creixi</h2>
+    <p>Abans de cap fórmula, toca-ho. Mou el control i observa el gruix a cada plec. No et donem la regla: l'has de veure tu.</p>
+
+    <div class="panel">
+      <h3>Simulador de plecs</h3>
+      <div class="fold-stage">
+        <div class="fold-controls">
+          <label for="folds" class="fold-readout">Plecs: <span id="foldN">0</span></label>
+          <input type="range" id="folds" min="0" max="42" value="0" step="1" aria-label="Nombre de plecs">
+        </div>
+        <div class="fold-bar-track"><div class="fold-bar" id="foldBar"></div></div>
+        <div class="fold-figures">
+          <div class="fig"><div class="k">Gruixos de paper</div><div class="v" id="fLayers">1</div></div>
+          <div class="fig"><div class="k">Com a potència</div><div class="v" id="fPow">2<sup>0</sup></div></div>
+          <div class="fig"><div class="k">Gruix real</div><div class="v" id="fThick">0,1 mm</div></div>
+        </div>
+        <p id="foldStory" style="margin:6px 2px 0;color:var(--ink-soft);font-size:16px">Encara és un full pla.</p>
+      </div>
+    </div>
+    <ol class="step-list">
+      <li>Mou el control de 0 fins a 10, plec a plec.</li>
+      <li>A cada pas, mira com canvia el número de gruixos.</li>
+      <li>Escriu amb les teves paraules què li passa al número cada vegada que avances un plec.</li>
+    </ol>
+    <p>Fixa-t'hi bé: passar de 5 a 6 plecs no afegeix el mateix que de 4 a 5. Cada plec no suma, multiplica.</p>
+    <p class="micro">Repte llampec: troba el primer plec on el número de gruixos passa de mil.</p>
+
+    <div class="extension">
+      <span class="tag">Adaptació ampliada</span>
+      Sense anar plec a plec, troba a partir de quin plec el gruix supera l'Everest (8.849 m). Digues com ho has trobat: quina operació desfà una potència?
+    </div>
+  </section>
+
+  <!-- 3. EXPLAIN -->
+  <section class="phase" id="explain">
+    <div class="phase-tag"><span class="phase-num">3</span><span class="phase-name">Explain</span></div>
+    <h2>Ara sí: nom i regles</h2>
+    <p class="lead">Aquesta és la part que la calculadora no et fa. Has vist el patró; ara l'has de dominar. Les propietats són el que et deixa operar amb potències sense escriure el número sencer, que a 42 plecs ja té tretze xifres.</p>
+
+    <div class="panel">
+      <h3>Les quatre propietats i d'on surten</h3>
+      <div class="rule"><span class="expr">2<sup>m</sup> · 2<sup>n</sup> = 2<sup>m+n</sup></span><span class="why">Plegar m vegades i després n més és plegar m+n vegades. Mateixa base que es multiplica: els exponents se sumen.</span></div>
+      <div class="rule"><span class="expr">2<sup>m</sup> : 2<sup>n</sup> = 2<sup>m−n</sup></span><span class="why">Desplegar desfà plegar. Mateixa base que es divideix: els exponents es resten.</span></div>
+      <div class="rule"><span class="expr">(2<sup>m</sup>)<sup>n</sup> = 2<sup>m·n</sup></span><span class="why">Fer blocs de m plecs i repetir-los n vegades. Potència d'una potència: els exponents es multipliquen.</span></div>
+      <div class="rule"><span class="expr">2<sup>0</sup> = 1</span><span class="why">Zero plecs vol dir un sol gruix. Qualsevol base diferent de zero elevada a 0 fa 1.</span></div>
+    </div>
+    <p>Copia les quatre regles al quadern, i al costat de cada una el seu plec. Sí, aprendre-les de memòria. No per capritx: d'aquí a deu minuts les faràs servir sense pensar-hi, i no vols estar deduint-les cada cop des de zero.</p>
+
+    <div class="extension">
+      <span class="tag">Adaptació ampliada</span>
+      Fes servir la regla de la divisió amb 2<sup>n</sup> : 2<sup>n</sup> per justificar que 2<sup>0</sup> = 1. I ja posats: quin valor hauria de tenir 2<sup>−1</sup> perquè el patró de restar exponents no es trenqui?
+    </div>
+  </section>
+
+  <!-- 4. ELABORATE -->
+  <section class="phase" id="elaborate">
+    <div class="phase-tag"><span class="phase-num">4</span><span class="phase-name">Elaborate</span></div>
+    <h2>Practicar fins que surti sol</h2>
+    <p>Entendre-ho un cop no és saber-ho. El divendres s'oblida si no s'ha entrenat. Aquí tens exercicis sense fi i correcció a l'instant. Si falles, no et dono la resposta: et recordo quina propietat toca.</p>
+
+    <div class="panel">
+      <div class="drill-head">
+        <h3 style="margin:0">Entrenador de propietats</h3>
+        <span class="streak" id="streak">Ratxa: 0 · Encerts: 0/0</span>
+      </div>
+      <p class="q" id="qText">—</p>
+      <div class="drill-in">
+        <input type="text" id="ans" placeholder="p. ex. 2^7" autocomplete="off" aria-label="La teva resposta" inputmode="text">
+        <button id="check">Comprova</button>
+        <button class="ghost" id="skip">Una altra</button>
+      </div>
+      <div class="feedback" id="fb" aria-live="polite"></div>
+    </div>
+    <p style="font-size:16px;color:var(--ink-soft)">Per escriure la resposta, fes servir el símbol <code style="font-family:'IBM Plex Mono',monospace">^</code> per a l'exponent: 2<sup>7</sup> s'escriu <code style="font-family:'IBM Plex Mono',monospace">2^7</code>. Si el resultat és petit, pots posar el número (2<sup>0</sup> → <code style="font-family:'IBM Plex Mono',monospace">1</code>). Es tracta d'aplicar la propietat, no de calcular el número gegant.</p>
+    <p class="micro">Repte llampec: tres encerts seguits sense fer servir el botó d'ajuda.</p>
+
+    <div class="extension">
+      <span class="tag">Adaptació ampliada</span>
+      Encadena set encerts seguits i l'entrenador et passa exercicis amb exponent negatiu, del tipus 2<sup>3</sup> : 2<sup>7</sup>. Deixa l'exponent negatiu tal com surti.
+    </div>
+  </section>
+
+  <!-- 5. EVALUATE -->
+  <section class="phase" id="evaluate">
+    <div class="phase-tag"><span class="phase-num">5</span><span class="phase-name">Evaluate</span></div>
+    <h2>Torna a la pregunta del principi</h2>
+    <p class="lead">Recuperem la torre de 42 plecs. Ara que domines les propietats, resol-la de debò i compara-la amb l'aposta que vas apuntar a la primera part.</p>
+
+    <div class="panel">
+      <h3>Tanca el cercle</h3>
+      <p style="margin-top:0">42 plecs són 2<sup>42</sup> gruixos, cada un de 0,1 mm. Calcula el gruix total i passa'l a quilòmetres. Després respon:</p>
+      <ol class="step-list" style="display:block">
+        <li>On arriba la torre de 42 plecs?</li>
+        <li>La teva predicció de la primera part es quedava curta o passada?</li>
+        <li>Fes servir una propietat per explicar per què el número creix tan de pressa.</li>
+      </ol>
+      <textarea id="reflect" placeholder="Escriu aquí les tres respostes."></textarea>
+      <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
+        <button id="revealCalc">Comprova el meu càlcul</button>
+      </div>
+      <div class="feedback" id="evalFb" aria-live="polite"></div>
+    </div>
+
+    <div class="extension">
+      <span class="tag">Adaptació ampliada</span>
+      Quants plecs calen per arribar al Sol, a 1,5·10<sup>11</sup> m? I una pregunta per pensar: què tenen en comú aquest paper, un capital amb interès compost i el contagi d'un virus?
+    </div>
+  </section>
+
+  <!-- THESIS -->
+  <section class="thesis">
+    <blockquote>
+      Contextualitzar no és estalviar l'esforç, és donar-li un motiu. El plegat porta l'alumnat fins a la porta de la part feixuga —memoritzar les propietats i practicar-les fins a l'automatisme— però no l'hi estalvia. Una màquina calcula 2<sup>42</sup> en un instant; el que no fa és construir el criteri per saber quan aquesta operació ve a tomb. Primer els fonaments; el criteri creix a sobre, no en lloc seu.
+    </blockquote>
+    <p class="credit">Activitat basada en el cicle 5E (Engage · Explore · Explain · Elaborate · Evaluate). Resposta pràctica a la tesi de S. Tobón sobre l'obsolescència de la Taxonomia de Bloom en l'era de la IA.</p>
+  </section>
+</main>
+
+<footer class="doc wrap">
+  Activitat oberta · programada en HTML + JavaScript.
+  <span class="lic"><a href="https://elenaas-math.github.io/" target="_blank" rel="noopener">Autoria:</a> © 2026 by <a href="https://elenaas-math.github.io/" target="_blank" rel="noopener">Elena Álvarez Spagnolo</a> is licensed under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="license noopener">CC BY-NC-ND 4.0</a><img src="https://mirrors.creativecommons.org/presskit/icons/cc.svg" alt=""><img src="https://mirrors.creativecommons.org/presskit/icons/by.svg" alt=""><img src="https://mirrors.creativecommons.org/presskit/icons/nc.svg" alt=""><img src="https://mirrors.creativecommons.org/presskit/icons/nd.svg" alt=""></span>
+</footer>
+
+<!-- MODAL: Notes pel docent -->
+<div class="modal-back" id="modalBack" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <button class="close" id="modalClose">Tancar ✕</button>
+    <h2 id="modalTitle">Notes pel docent</h2>
+    <p class="sub">Per a qui reculli l'activitat sense haver-la dissenyat</p>
+
+    <h3>Què és i què pretén</h3>
+    <p>Activitat d'introducció (o repàs) de les potències i les seves propietats a 2n/3r d'ESO, muntada sobre el cicle d'indagació 5E. El fil conductor és la paradoxa del plegat de paper: plegar un full n vegades dóna 2<sup>n</sup> gruixos, i el creixement exponencial es dispara fins a distàncies astronòmiques en poques desenes de plecs. La contextualització serveix per donar sentit a la part àrida —memoritzar i practicar les propietats—, no per evitar-la.</p>
+
+    <h3>Les cinc fases</h3>
+    <ul>
+      <li><b>Engage.</b> Es demana una predicció sobre on arribaria una torre de 42 plecs. L'objectiu és crear expectativa i deixar constància escrita per contrastar-la al final. No es corregeix aquí.</li>
+      <li><b>Explore.</b> El simulador deixa manipular una sola variable (els plecs) i observar el patró ×2 abans d'introduir cap notació. L'alumnat ha de verbalitzar el patró.</li>
+      <li><b>Explain.</b> Es formalitzen les quatre propietats (producte, quocient, potència d'una potència, exponent zero), cada una lligada al seu significat en el plec. És on es demana explícitament memoritzar-les.</li>
+      <li><b>Elaborate.</b> L'entrenador genera exercicis il·limitats amb correcció immediata; en cas d'error retorna la propietat implicada, no el resultat. Busca fluïdesa.</li>
+      <li><b>Evaluate.</b> Es tanca el cercle resolent el problema inicial i confrontant-lo amb la predicció. La reflexió es guia amb tres preguntes.</li>
+    </ul>
+
+    <h3>Els tres modes de treball</h3>
+    <p>Els botons de dalt no canvien el contingut matemàtic; ajusten l'experiència perquè tot l'alumnat faci servir la mateixa eina. Es poden combinar.</p>
+    <ul>
+      <li><b>Adaptació visual.</b> Mostra els passos numerats de cada fase i apuja el contrast i el pes de la tipografia. Pensada per a qui necessita l'estructura molt explícita i un ordre d'accions clar (perfil TEA i, en general, qui es perd en blocs de text llargs).</li>
+      <li><b>Adaptació dinàmica.</b> Activa un mode de focus que atenua el text secundari fins que s'hi passa per sobre, i afegeix "reptes llampec" curts a cada fase. Pensada per a qui es dispersa amb la pàgina sencera a la vista i respon bé a fites breus (perfil TDAH).</li>
+      <li><b>Adaptació ampliada.</b> Desbloqueja a cada fase una extensió amb més sostre: invertir la potència (logaritme intuïtiu), justificar 2<sup>0</sup>=1, exponents negatius, comparació amb interès compost i creixement de virus. Pensada per a qui acaba de pressa i necessita repte real (altes capacitats).</li>
+    </ul>
+    <p>S'han evitat les etiquetes clíniques a la interfície de manera deliberada: qualsevol alumne pot triar qualsevol mode sense assenyalar-se, i el docent conserva aquí la correspondència amb els perfils.</p>
+
+    <h3>Solucions de referència</h3>
+    <ul>
+      <li>Torre de 42 plecs: 2<sup>42</sup> ≈ 4,4·10<sup>12</sup> gruixos × 0,1 mm ≈ 4,4·10<sup>11</sup> mm ≈ <b>439.805 km</b>. La Lluna és a uns 384.000 km: amb 42 plecs gairebé s'hi arriba, amb 43 es passa.</li>
+      <li>Everest (8.849 m = 8,849·10<sup>9</sup> mm): cal 2<sup>n</sup>·0,1 ≥ 8,849·10<sup>9</sup>, és a dir n ≥ 26,4 → <b>plec 27</b>.</li>
+      <li>Sol (1,5·10<sup>11</sup> m = 1,5·10<sup>14</sup> mm): n ≥ 50,4 → <b>plec 51</b>.</li>
+      <li>Fil comú del repte final: els tres casos són creixement exponencial (multiplicar per un factor fix a cada pas), no lineal.</li>
+    </ul>
+
+    <h3>Encaix pedagògic</h3>
+    <p>L'activitat és la resposta pràctica a un debat: enfront de la tesi que la IA fa obsoleta la memorització i la pràctica mecànica, aquí es defensa que el context motiva l'esforç però no el substitueix. El criteri per decidir quan una eina té sentit es construeix sobre uns fonaments treballats, no en el seu lloc.</p>
+  </div>
+</div>
+
+<script>
+/* La pàgina sempre comença a dalt: evita la restauració d'scroll del navegador */
+if('scrollRestoration' in history){history.scrollRestoration='manual';}
+window.addEventListener('load',function(){
+  if(!location.hash){window.scrollTo(0,0);}
+});
+
+/* ---------- Modes ---------- */
+const modes={ 'c-visual':'mode-visual','c-dinamica':'mode-dinamica','c-ampliada':'mode-ampliada' };
+Object.keys(modes).forEach(id=>{
+  const btn=document.getElementById(id), cls=modes[id];
+  btn.addEventListener('click',()=>{
+    const on=btn.getAttribute('aria-pressed')==='true';
+    btn.setAttribute('aria-pressed',String(!on));
+    document.body.classList.toggle(cls,!on);
+  });
+});
+
+/* ---------- Modal ---------- */
+const back=document.getElementById('modalBack');
+document.getElementById('c-doc').addEventListener('click',()=>back.classList.add('open'));
+document.getElementById('modalClose').addEventListener('click',()=>back.classList.remove('open'));
+back.addEventListener('click',e=>{if(e.target===back)back.classList.remove('open');});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')back.classList.remove('open');});
+
+/* ---------- Superscript helper ---------- */
+function powHTML(base,exp){return base+'<sup>'+exp+'</sup>';}
+
+/* ---------- EXPLORE: fold simulator ---------- */
+const folds=document.getElementById('folds');
+const foldN=document.getElementById('foldN');
+const fLayers=document.getElementById('fLayers');
+const fPow=document.getElementById('fPow');
+const fThick=document.getElementById('fThick');
+const foldBar=document.getElementById('foldBar');
+const foldStory=document.getElementById('foldStory');
+
+function fmtLayers(x){
+  if(x<1000) return x.toLocaleString('ca');
+  const e=Math.floor(Math.log10(x));
+  const m=(x/Math.pow(10,e)).toFixed(2).replace('.',',');
+  return m+'·10<sup>'+e+'</sup>';
+}
+function thickness(n){return 0.1*Math.pow(2,n);} // mm
+function story(n){
+  const mm=thickness(n);
+  if(n===0) return "Encara és un full pla.";
+  if(mm<10) return "Un grapat de fulls, res més.";
+  if(mm<1000) return "Ja és un bloc de paper sòlid.";
+  if(mm<100000) return "Més alt que una persona.";
+  if(mm<1e7) return "Passa edificis i turons.";
+  if(mm<1e10) return "Supera l'Everest (cap al plec 27).";
+  if(mm<4e11) return "Camí de l'espai.";
+  return "Fregant la distància a la Lluna.";
+}
+function updateFold(){
+  const n=+folds.value, layers=Math.pow(2,n), mm=thickness(n);
+  foldN.textContent=n;
+  fLayers.innerHTML=fmtLayers(layers);
+  fPow.innerHTML=powHTML('2',n);
+  let t;
+  if(mm<1000) t=mm.toLocaleString('ca',{maximumFractionDigits:1})+" mm";
+  else if(mm<1e6) t=(mm/1000).toLocaleString('ca',{maximumFractionDigits:1})+" m";
+  else t=(mm/1e6).toLocaleString('ca',{maximumFractionDigits:0})+" km";
+  fThick.textContent=t;
+  foldBar.style.width=(2+(n/42)*98)+"%";
+  foldStory.textContent=story(n);
+}
+folds.addEventListener('input',updateFold);
+updateFold();
+
+/* ---------- ELABORATE: property drill ---------- */
+let baseSet=[2,3,5,10], hardMode=false;
+let streak=0, correct=0, total=0, current=null;
+function rnd(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
+function pick(arr){return arr[Math.floor(Math.random()*arr.length)];}
+
+function newQuestion(focusInput){
+  if(focusInput===undefined) focusInput=true;
+  const b=pick(baseSet);
+  const type=pick(hardMode?['mul','div','pow','neg']:['mul','div','pow','zero']);
+  let text,ans;
+  if(type==='mul'){const m=rnd(2,6),n=rnd(2,6);text='Simplifica: <code>'+powHTML(b,m)+' · '+powHTML(b,n)+'</code>';ans=[b+'^'+(m+n)];}
+  else if(type==='div'){const m=rnd(6,10),n=rnd(1,5);text='Simplifica: <code>'+powHTML(b,m)+' : '+powHTML(b,n)+'</code>';ans=[b+'^'+(m-n)];}
+  else if(type==='pow'){const m=rnd(2,4),n=rnd(2,4);text='Simplifica: <code>('+powHTML(b,m)+')'+'<sup>'+n+'</sup></code>';ans=[b+'^'+(m*n)];}
+  else if(type==='zero'){text='Quant fa: <code>'+powHTML(b,0)+'</code>';ans=['1'];}
+  else if(type==='neg'){const m=rnd(2,5),n=rnd(6,9);text='Simplifica (pot sortir exponent negatiu): <code>'+powHTML(b,m)+' : '+powHTML(b,n)+'</code>';ans=[b+'^'+(m-n),b+'^-'+(n-m)];}
+  current={text,ans,type,b};
+  document.getElementById('qText').innerHTML=text;
+  document.getElementById('fb').textContent='';
+  document.getElementById('ans').value='';
+  if(focusInput) document.getElementById('ans').focus();
+}
+function norm(s){return s.replace(/\s+/g,'').replace(/\*\*/g,'^').replace(',','').toLowerCase();}
+function hintFor(t){
+  return {mul:'Mateixa base i es multiplica: suma els exponents.',
+          div:'Mateixa base i es divideix: resta els exponents.',
+          pow:'Potència d\'una potència: multiplica els exponents.',
+          zero:'Qualsevol base diferent de zero elevada a 0…',
+          neg:'Resta els exponents i, si surt negatiu, deixa\'l així.'}[t];
+}
+function updateStreak(){document.getElementById('streak').textContent='Ratxa: '+streak+' · Encerts: '+correct+'/'+total;}
+function check(){
+  if(!current)return;
+  const raw=document.getElementById('ans').value;
+  const user=norm(raw);
+  if(!user)return;
+  total++;
+  const ok=current.ans.some(a=>norm(a)===user);
+  const fb=document.getElementById('fb');
+  if(ok){
+    correct++;streak++;
+    fb.className='feedback ok';
+    if(streak>=7&&!hardMode){hardMode=true;fb.textContent='Correcte. Set seguits: mode ampliat obert, ara poden sortir exponents negatius.';}
+    else fb.textContent='Correcte. Endavant.';
+    setTimeout(function(){newQuestion(true);},800);
+  }else{
+    streak=0;
+    fb.className='feedback no';
+    fb.innerHTML='Encara no. <span class="hint">'+hintFor(current.type)+' Torna-ho a provar.</span>';
+  }
+  updateStreak();
+}
+document.getElementById('check').addEventListener('click',check);
+document.getElementById('ans').addEventListener('keydown',e=>{if(e.key==='Enter')check();});
+document.getElementById('skip').addEventListener('click',function(){newQuestion(true);});
+newQuestion(false); // primera pregunta sense enfocar: evita que la pàgina salti a l'entrenador en carregar
+
+/* ---------- EVALUATE ---------- */
+document.getElementById('revealCalc').addEventListener('click',()=>{
+  const layers=Math.pow(2,42);
+  const km=(0.1*layers)/1e6;
+  document.getElementById('evalFb').className='feedback ok';
+  document.getElementById('evalFb').innerHTML=
+    '2<sup>42</sup> = '+layers.toLocaleString('ca')+' gruixos, o sigui un gruix d\'uns <strong>'+
+    km.toLocaleString('ca',{maximumFractionDigits:0})+' km</strong>. '+
+    'La Lluna és a uns 384.000 km: amb 42 plecs gairebé hi arribes; amb 43, la passes.';
+});
+</script>
+</body>
+</html>
